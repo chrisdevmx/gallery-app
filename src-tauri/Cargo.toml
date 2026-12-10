@@ -1,0 +1,32 @@
+[package]
+name = "gallery-app"
+version = "1.0.0"
+description = "Gallery App (port from Electron to Tauri)"
+authors = ["Chrismart Anji"]
+edition = "2024"
+
+[lib]
+name = "gallery_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+sha2 = "0.10"
+image = "0.25"
+notify = "8"
+trash = "5"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

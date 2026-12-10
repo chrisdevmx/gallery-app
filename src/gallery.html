@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Numero de Imagenes: <span id="numImgs">0</span></h1>
+        <div>
+            <button class="btn btn-secondary" onclick="irAAlbumes()">📁 Mis Álbumes</button>
+            <button id="btn-opciones" class="btn btn-secondary" onclick="alternarMenuOpciones(event)" title="Opciones">⚙️</button>
+        </div>
+    </header>
+    <div id="menu-opciones" class="options-menu" style="display: none;">
+        <button id="menu-opcion-orden" class="options-menu-item" onclick="alternarOrdenPeso()">📦 Ordenar: livianas primero</button>
+        <button id="menu-opcion-duplicadas" class="options-menu-item" onclick="buscarDuplicadas()">🔍 Buscar imágenes duplicadas</button>
+    </div>
+    <div id="content" class="content">
+        <!-- El contenido se cargará aquí dinámicamente -->
+    </div>
+    <footer>
+        <address>Desarrollado por <a href="#" onclick="abrirLinkExterno('https://github.com/chrisdevmx'); return false;">Chrismart Anji</a></address> <time datetime="2026-02-28">2026</time>
+    </footer>
+    <script src="/tauri-bridge.js"></script>
+    <script src="/gallery-app.js"></script>
+</body>
+</html>
